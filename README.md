@@ -90,3 +90,7 @@ O texto foi escrito para esta skill. Estas foram as fontes de ideias, todas com 
 O guia de apps (`references/apps.md`) resume ideias das skills listadas no fim dele, principalmente as de [Emil Kowalski](https://github.com/emilkowalski/skills). Os especialistas nas tabelas são links para projetos de outras pessoas, cada um com a sua licença (MIT ou Apache 2.0). Nenhum arquivo deles está aqui.
 
 Este projeto é independente e não é ligado à Anthropic nem aos autores acima.
+
+## Licença
+
+[MIT](LICENSE): use, mude e distribua, mantendo o aviso de autoria.
