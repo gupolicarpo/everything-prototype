@@ -24,7 +24,7 @@ function novo(nivel = 'Padrão') {
   const antes = (ferramenta, dadosF) => chamar('PreToolUse', { tool_name: ferramenta, tool_input: dadosF })?.hookSpecificOutput.permissionDecisionReason || null;
   const depois = (ferramenta, dadosF, resposta) => chamar('PostToolUse', { tool_name: ferramenta, tool_input: dadosF, tool_response: resposta });
   const c = {
-    raiz, p, chamar, antes, depois,
+    raiz, dados, p, chamar, antes, depois,
     diz: (prompt) => chamar('UserPromptSubmit', { prompt }),
     parar: (extra) => chamar('Stop', { stop_hook_active: false, last_assistant_message: '', ...extra })?.reason || null,
     ler: (f) => depois('Read', { file_path: f }),
@@ -63,6 +63,35 @@ test('sem projeto, nada é barrado', () => {
   assert.equal(c.antes('Write', { file_path: path.join(c.raiz, 'a.txt'), content: 'x' }), null);
   assert.equal(c.antes('Skill', { skill: 'everything-prototype:prototipo-fazer' }), null);
   assert.equal(c.parar(), null);
+});
+
+test('conversa sem a skill não deixa registro', () => {
+  const c = novo();
+  c.chamar('SessionStart', { source: 'startup' });
+  c.diz('me ajuda com um e-mail');
+  c.ler(path.join(c.raiz, 'carta.txt'));
+  c.depois('Skill', { skill: 'outra-skill' });
+  c.depois('Bash', { command: 'cat carta.txt' });
+  c.depois('AskUserQuestion', {}, { answers: { a: 'B' } });
+  assert.deepEqual(fs.readdirSync(c.dados), []);
+});
+
+test('o registro começa quando a skill abre, é citada ou há protótipo na pasta', () => {
+  const guardou = (c) => fs.readdirSync(c.dados).length && fs.readFileSync(path.join(c.dados, 'sessao-s1.jsonl'), 'utf8');
+  const a = novo();
+  a.diz('segredo de outra conversa');
+  a.depois('Skill', { skill: 'everything-prototype:prototipar-qualquer-coisa' });
+  a.diz('não precisa parar');
+  assert.match(guardou(a), /não precisa parar/);
+  assert.doesNotMatch(guardou(a), /segredo/);
+  const b = novo();
+  b.diz('/everything-prototype:prototipar-qualquer-coisa quero uma luminária');
+  assert.match(guardou(b), /luminária/);
+  const d = novo();
+  fs.mkdirSync(path.join(d.raiz, 'processo'));
+  fs.writeFileSync(d.p('ESTADO.md'), 'Etapa atual: 1');
+  d.diz('vamos continuar');
+  assert.match(guardou(d), /vamos continuar/);
 });
 
 test('aprovação: pendente trava o trabalho até a pessoa falar', () => {

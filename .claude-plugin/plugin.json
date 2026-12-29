@@ -1,7 +1,7 @@
 {
   "name": "everything-prototype",
   "displayName": "Everything Prototype",
-  "version": "7.2.0",
+  "version": "7.2.1",
   "license": "MIT",
   "description": "Conduz a criação, melhoria ou conserto de um produto, do problema ao protótipo digital testado, com etapas, aprovações e provas.",
   "author": { "name": "gupolicarpo", "url": "https://github.com/gupolicarpo" }

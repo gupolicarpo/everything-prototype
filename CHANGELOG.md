@@ -1,5 +1,10 @@
 # Versões
 
+## 7.2.1 (29-12-2026)
+
+- As travas só guardam mensagens quando a skill está em uso. Antes, guardavam as de toda conversa com o plugin ligado.
+- Licença MIT.
+
 ## 7.2.0 (29-12-2026)
 
 - Cinco travas automáticas: aprovação, etapa completa, prova protegida, imagem revisada e retomada.

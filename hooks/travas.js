@@ -28,6 +28,10 @@ function lerSessao(id) {
   return ler(arquivoSessao(id)).split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return {}; } });
 }
 
+// Só guarda algo quando a skill está em uso: já há registro da conversa, a skill foi chamada ou há protótipo na pasta.
+const NOSSAS = /prototipar-qualquer-coisa|prototipo-(triagem|para-que|como-resolver|como-provar|fazer)/;
+const emUso = (entrada, sessao, texto) => sessao.length > 0 || NOSSAS.test(texto) || Boolean(acharProjeto(entrada, sessao));
+
 function limparAntigos() {
   try {
     for (const f of fs.readdirSync(DADOS)) {
@@ -322,6 +326,7 @@ function antes(entrada, sessao) {
 function depois(entrada, sessao) {
   const { session_id: id, tool_name: ferramenta, tool_input: dados = {} } = entrada;
   const alvo = arquivoAlvo(entrada);
+  if (!emUso(entrada, sessao, ferramenta === 'Skill' ? String(dados.skill) : '')) return;
   if (ferramenta === 'AskUserQuestion') {
     const respostas = (entrada.tool_response || {}).answers || dados.answers || {};
     for (const r of Object.values(respostas).flat()) anotar(id, 'pessoa', String(r));
@@ -365,7 +370,7 @@ try {
   if (evento === 'SessionStart') comecar(entrada, sessao);
   else if (evento === 'UserPromptSubmit') {
     const fala = falaDaPessoa(entrada.prompt);
-    if (fala.trim()) anotar(entrada.session_id, 'pessoa', fala.slice(0, 4000));
+    if (fala.trim() && emUso(entrada, sessao, fala)) anotar(entrada.session_id, 'pessoa', fala.slice(0, 4000));
   } else if (evento === 'PreToolUse') antes(entrada, sessao);
   else if (evento === 'PostToolUse') depois(entrada, sessao);
   else if (evento === 'Stop') parar(entrada, sessao);

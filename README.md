@@ -68,7 +68,7 @@ Testes: `node --test tests/travas.test.js`.
 
 ## Dados
 
-As travas rodam no computador e não enviam nada. Para conferir as aprovações, guardam na pasta de dados do plugin as mensagens da pessoa e o que foi aberto em toda conversa com o plugin ligado, mesmo sem protótipo; arquivos parados há mais de 7 dias são apagados quando outra conversa começa. Em cada projeto, gravam `processo/.travas.json`.
+As travas rodam no computador e não enviam nada. Para conferir as aprovações, guardam na pasta de dados do plugin as mensagens da pessoa e o que foi aberto. Isso só acontece quando a skill está em uso: depois que ela abre ou é citada, ou em pasta com protótipo (inclusive até duas pastas abaixo). As outras conversas não são guardadas. Arquivos parados há mais de 7 dias são apagados quando outra conversa começa. Em cada projeto, gravam `processo/.travas.json`.
 
 ## O que ainda não foi testado
 
