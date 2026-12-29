@@ -1,8 +1,38 @@
 # Everything Prototype
 
-Uma skill para o Claude que leva uma ideia ou um problema até um protótipo digital testado. Serve para apps, objetos, mecanismos, personagens e jogos, ambientes, marcas e serviços.
+Uma skill para o Claude que leva uma ideia ou um problema até um protótipo digital testado, em vez de sair construindo a primeira solução que aparece.
 
-**Situação:** experimental e privada. A divisão em fases e as travas ainda não foram testadas em um projeto do começo ao fim.
+Você descreve o que quer. O Claude entende para que serve, procura o que já existe, compara caminhos diferentes, prova o escolhido e só então constrói. Nas decisões que mudam o resultado, ele para, mostra algo para você olhar e espera a sua resposta.
+
+Serve para apps e sites, objetos, mecanismos, personagens e jogos, ambientes, marcas e serviços. A entrega é digital: protótipo aprovado aqui não quer dizer produto físico seguro.
+
+> **Experimental.** Leia [o que ainda não foi testado](#o-que-ainda-não-foi-testado) antes de confiar nela.
+
+## Exemplo
+
+> Use a skill prototipar-qualquer-coisa. Quero um suporte de celular para ler receitas na cozinha.
+
+| Fase | O que acontece |
+|---|---|
+| Triagem | até três perguntas em uma mensagem só; o resto ele pesquisa |
+| Para quê | cena de uso, produtos que já existem e o que não pode dar errado (por exemplo, tombar) |
+| Como resolver | conceitos com princípios diferentes, comparados com o melhor produto pronto. **Você escolhe o caminho** |
+| Como provar | medidas, modelo em 3D e testes, inclusive com o celular mais pesado |
+| Fazer | aparência, **sua aprovação para construir**, protótipo e teste de uso |
+
+O resultado pode ser "compre pronto", se for a melhor resposta.
+
+## Como instalar
+
+**Claude no navegador, no aplicativo ou no Cowork:** na [página de plugins](https://claude.ai/customize/plugins), escolha **Add > Add marketplace**, informe `gupolicarpo/everything-prototype` e adicione o plugin.
+
+**Claude Code:**
+
+```
+/plugin install everything-prototype --marketplace gupolicarpo/everything-prototype
+```
+
+Depois, chame a skill pelo nome, como no exemplo. Em pedido simples ou com pressa, o Claude pode não abri-la sozinho. Não use junto com uma cópia avulsa de `prototipar-qualquer-coisa`: as duas disputariam o mesmo pedido.
 
 ## Como está organizada
 
@@ -19,14 +49,6 @@ Uma skill para o Claude que leva uma ideia ou um problema até um protótipo dig
 | `hooks/` | cinco travas automáticas |
 
 O texto foi dividido porque, em conversa longa, o Claude Code traz de volta só os primeiros 5.000 tokens de cada skill depois de resumir o que passou. Cada peça foi feita para caber nesse limite.
-
-## Como usar
-
-Na [página de plugins do Claude](https://claude.ai/customize/plugins), escolha **Add > Add marketplace** e informe `gupolicarpo/everything-prototype`. Depois, descreva o que quer prototipar.
-
-No Claude Code: `/plugin install everything-prototype --marketplace gupolicarpo/everything-prototype`.
-
-Não use junto com a skill avulsa `prototipar-qualquer-coisa`: as duas têm o mesmo nome e disputariam o mesmo pedido.
 
 ## Travas
 
@@ -46,9 +68,25 @@ Testes: `node --test tests/travas.test.js`.
 
 ## Dados
 
-As travas rodam no computador e não enviam nada. Para conferir as aprovações, guardam na pasta de dados do plugin as mensagens da pessoa e os endereços abertos em cada conversa; arquivos parados há mais de 7 dias são apagados quando outra conversa começa. Em cada projeto, gravam `processo/.travas.json`. Os especialistas são links para projetos de outras pessoas, na versão que foi lida, e nada deles foi copiado para cá.
+As travas rodam no computador e não enviam nada. Para conferir as aprovações, guardam na pasta de dados do plugin as mensagens da pessoa e os endereços abertos em cada conversa; arquivos parados há mais de 7 dias são apagados quando outra conversa começa. Em cada projeto, gravam `processo/.travas.json`.
 
-## Ainda não existe
+## O que ainda não foi testado
 
-- Teste de obediência às etapas.
-- Licença: será definida antes de abrir ao público.
+- **Esta versão nunca foi usada em um projeto do começo ao fim.** Versões anteriores do texto foram usadas em dois aplicativos, um objeto e, em parte, um personagem de jogo.
+- Os tipos ambiente, marca e serviço nunca foram testados.
+- As travas passam nos testes automáticos no Linux e no Windows. Falta ver se ajudam ou atrapalham em um projeto real. No Cowork, não foram testadas.
+- Os três avaliadores ainda não julgaram nenhum projeto.
+
+Achou um problema? [Abra uma issue](https://github.com/gupolicarpo/everything-prototype/issues) com o pedido que fez e onde a skill se perdeu.
+
+## Créditos
+
+O texto foi escrito para esta skill. Estas foram as fontes de ideias, todas com licença MIT:
+
+- [ECC (Everything Claude Code)](https://github.com/affaan-m/ECC), de Affaan Mustafa: fases separadas, travas, avaliadores e várias regras de prova.
+- [Grill Me](https://github.com/mattpocock/skills), de Matt Pocock: a triagem.
+- [Anatomy](https://github.com/wheresryan22/anatomy), de Ryan: explicar um mecanismo com um modelo que funciona.
+
+O guia de apps (`references/apps.md`) resume ideias das skills listadas no fim dele, principalmente as de [Emil Kowalski](https://github.com/emilkowalski/skills). Os especialistas nas tabelas são links para projetos de outras pessoas, cada um com a sua licença (MIT ou Apache 2.0). Nenhum arquivo deles está aqui.
+
+Este projeto é independente e não é ligado à Anthropic nem aos autores acima.
