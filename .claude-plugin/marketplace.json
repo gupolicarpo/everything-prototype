@@ -1,0 +1,12 @@
+{
+  "name": "everything-prototype",
+  "description": "Everything Prototype: do problema ao protótipo digital testado.",
+  "owner": { "name": "gupolicarpo" },
+  "plugins": [
+    {
+      "name": "everything-prototype",
+      "source": "./",
+      "description": "Do problema ao protótipo digital testado, com etapas, aprovações e provas."
+    }
+  ]
+}
