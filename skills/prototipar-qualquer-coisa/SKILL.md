@@ -122,6 +122,8 @@ Você não julga sozinho o próprio trabalho. Quando uma etapa pedir olhar de fo
 3. crítica feita por você mesmo: `[autoavaliação]`, que não conta como independente;
 4. se a independência for indispensável, deixe pendente.
 
+Para o item 2, há três avaliadores prontos: `olho-de-fora` (imagem, conceito, escolha), `usuario-novo` (achar e usar) e `quebrador` (derrubar os eliminatórios). Na etapa 6, chame os três; no Leve, só o `olho-de-fora`, com as três perguntas. Se não existirem aqui, use um agente comum com o mesmo pedido.
+
 Entregue só o necessário, sem sua preferência. Peça que o avaliador diga antes o que já sabia do projeto. Agentes parecidos podem errar juntos; registre esse limite. Nunca invente respostas de pessoas: entregue o roteiro do teste.
 
 ### Falhas e registro
@@ -130,5 +132,7 @@ Entregue só o necessário, sem sua preferência. Peça que o avaliador diga ant
 - **Na terceira falha no mesmo ponto, abandone a estratégia, não necessariamente o projeto.** Mostre o que tentou e decida com a pessoa.
 - Guarde tudo em `processo/`, conforme `references/registros.md`. Atualize `ESTADO.md` ao fim de cada etapa. Ao retomar, confira-o contra os outros registros: aprovação ou teste sem registro que o sustente volta a pendente. Nunca sobrescreva uma tentativa que falhou.
 - Ao fechar uma etapa, confira cada item de "Reprova se". `falhou` se corrige antes de seguir. O que não dá para cumprir aqui, por falta de web, pessoa ou ferramenta, vira `pendente`, com o motivo: não bloqueia o estudo, mas aparece na próxima aprovação. Isso vale para provas, nunca para aprovações. No Leve, escreva só o que não deu `ok`.
+
+**Travas.** Se a conversa começou com o aviso "Travas do Everything Prototype ativas", programas conferem aprovações, fechamento de etapa, testes, imagens e retomada pelas linhas de `references/registros.md`. Quando uma barrar, faça o passo que falta; não a contorne por outro caminho. Se ela estiver errada, diga à pessoa. Sem o aviso, nada confere por você: avise uma vez que as pausas dependem só do texto e siga as mesmas regras.
 
 **Estas regras servem ao projeto.** Se uma não couber, adapte e escreva o motivo. Não se adaptam: eliminatórios, honestidade das evidências, aprovações do nível, limites de segurança e porta do como.

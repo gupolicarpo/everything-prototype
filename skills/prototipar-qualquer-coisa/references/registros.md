@@ -10,10 +10,14 @@ Registre o necessário para decidir, conferir e retomar.
 ## ESTADO.md
 
 ```md
-Etapa e situação:
-Nível e motivo:
+Etapa atual:
+Etapas fechadas:
+Nível: Leve, Padrão ou Crítico, e motivo
+Aprovação 1:
+Aprovação 2:
+Aprovação 3:
+Situação:
 Versão aprovada:
-Aprovações pendentes:
 Decisões que valem:
 Testes pendentes:
 Maior risco:
@@ -21,6 +25,24 @@ Prazo e custo, previsto e usado:
 Próximo passo:
 Arquivos atuais:
 ```
+
+## Linhas que as travas leem
+
+Escreva-as exatamente assim, uma por linha. Sem as travas, elas valem do mesmo modo como registro. A triagem é a etapa 0. O arquivo `.travas.json` é das travas: não mexa nele.
+
+| Onde | Linha | Quando |
+|---|---|---|
+| ESTADO.md | `Etapa atual: 6` | ao entrar na etapa |
+| ESTADO.md | `Etapas fechadas: 0 a 5` | depois de escrever o registro da etapa |
+| ESTADO.md | `Aprovação 2: pendente` | por último, com a pergunta e as imagens prontas; depois, mostre e termine a vez |
+| ESTADO.md | `Aprovação 2: aprovada "palavras da pessoa"` | copie a frase exata que ela respondeu; mudança importante volta para `pendente` |
+| ESTADO.md | `Aprovação 2: dispensada "palavras da pessoa"` | só se ela dispensou a parada |
+| registro | `Especialista: apple-design \| usado \| o que mudou` | depois de abrir e ler; se não abriu, `não visto` no lugar de `usado` |
+| registro | `Imagem revisada: conceito-a.png \| erros: alça solta (corrigida)` | depois de abrir a imagem e antes de mostrá-la; sem erro, escreva `nenhum` |
+| registro | `Imagem de referência: foto.jpg \| origem` | imagem que não foi feita por você |
+| registro | `Mudança E1: motivo` | ao mudar um teste que já tem resultado |
+
+A tabela de testes precisa das colunas ID e Resultado. O resultado começa por passou, falhou, não deu para saber ou não executado.
 
 ## Etapa
 
